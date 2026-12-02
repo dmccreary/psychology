@@ -62,9 +62,15 @@ Open your browser to `http://localhost:8000`.
 
 ### Deploy to GitHub Pages
 
+This site builds with [Zensical](https://zensical.org/) in CI
+(`.github/workflows/docs.yml`) and deploys via GitHub Pages' native
+"Deploy from GitHub Actions" source — just push to `main`:
+
 ```bash
-mkdocs gh-deploy
+git push
 ```
+
+`mkdocs gh-deploy` is no longer used; there is no `gh-pages` branch.
 
 ## Repository Structure
 

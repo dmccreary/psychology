@@ -51,11 +51,18 @@ nav:
       - Graph Quality Analysis: learning-graph/quality-metrics.md
       - Concept Taxonomy: learning-graph/concept-taxonomy.md
       - Taxonomy Distribution Report: learning-graph/taxonomy-distribution.md
+      - Book Metrics: learning-graph/book-metrics.md
+      - Chapter Metrics: learning-graph/chapter-metrics.md
       - Mascot Style Guide: learning-graph/mascot-test.md
 
   - MicroSims:
       - List of MicroSims: sims/index.md
+      - Feedback Loop Simulator: sims/feedback-loop-simulator/index.md
       - Learning Graph Viewer: sims/graph-viewer/index.md
+      - Neuron Structure: sims/neuron-structure/index.md
+      - Scientific Method Workflow: sims/scientific-method/index.md
+      - Signal Transduction Pathway: sims/signal-transduction-pathway/index.md
+      - Standard Deviation Visualization: sims/standard-deviation/index.md
 
   - License: license.md
   - Contact: contact.md
@@ -63,6 +70,8 @@ nav:
 # Theme configuration
 theme:
   name: material
+  variant: classic   # tells Zensical to render the Material-for-MkDocs look
+  custom_dir: overrides
   # Once a logo is generated, point this at docs/img/logo.png or a mascot pose:
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
@@ -91,13 +100,17 @@ plugins:
   # - social
 
 # Hooks -- loaded as raw Python modules, not plugins (avoids name collisions).
-# `plugins/social_override.py` injects og:title, og:description, og:image and
-# twitter:* meta tags on every page using the page's frontmatter `image:` (and
-# falling back to `img/cover.png` site-wide). When the optional `social` plugin
-# above is enabled, the same hook replaces its auto-generated
-# /assets/images/social/ tags with the declared cover image.
+# The social-preview logic that used to live in `plugins/social_override.py`
+# (og:title, og:description, og:image, twitter:* meta tags driven by each
+# page's `image:` frontmatter, falling back to `img/cover.png` site-wide) now
+# lives in `overrides/main.html` (theme.custom_dir above) instead -- a plain
+# Jinja/MiniJinja template override works on both MkDocs and Zensical,
+# whereas `hooks:` (Python post-processing) only ever ran under MkDocs.
+# The one hook kept here is MkDocs-only on purpose: it warns when this book
+# is previewed with `mkdocs serve` instead of `zensical serve`. Zensical
+# ignores `hooks:` entirely, so this file never runs there.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
   # Uncomment after running `pip install mkdocs-glightbox`:
   # - glightbox:
   #     touchNavigation: true
@@ -139,18 +152,16 @@ extra_css:
 #   - js/extra.js
 
 # Exclude prompt scratch files and TODOs from build/search/sitemap
+# (substring-match globs, not prefix-anchored, so variants like
+# `mascot-image-prompts.md` are still caught)
 exclude_docs: |
-  **/image-prompt*.md
-  **/image-prompts*.md
+  **/*image-prompt*.md
+  **/*image-prompts*.md
   **/character-sheet.md
-  **/cover-prompt.md
+  **/*cover-prompt*.md
   **/TODO.md
+  **/TODO.txt
   **/index-template.md
-
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
 
 # Extra
 extra:

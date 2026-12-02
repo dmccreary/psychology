@@ -1,9 +1,9 @@
 ---
 title: Psychology
 description: A comprehensive intelligent textbook exploring human thought, emotion, development, and behavior through interactive simulations and guided learning.
-image: /img/cover.png
-og:image: /img/cover.png
-twitter:image: /img/cover.png
+image: img/cover.png
+og:image: img/cover.png
+twitter:image: img/cover.png
 hide:
   - toc
 ---

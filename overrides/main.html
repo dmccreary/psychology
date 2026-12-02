@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{#
+  Per-page social preview meta tags (og:title / og:description / og:image /
+  twitter:*), ported from this repo's own `plugins/social_override.py`
+  MkDocs hook (deleted once this override was verified to match its output
+  -- `hooks:` has no Zensical equivalent, but a plain Jinja/MiniJinja
+  template override works on both builders).
+
+  Unlike the no-op-without-`image:` pattern used in some other books, this
+  repo's original hook gave EVERY page a site-wide default image
+  (`img/cover.png`) when the page had no `image:` frontmatter of its own --
+  that fallback is preserved here so the override matches the hook's real
+  behavior, not a generic template.
+
+  `image:` (and the sibling `og:image:`/`twitter:image:` keys some pages
+  also carry, which nothing here reads) must be docs/-relative with no
+  leading `/`: `site_url` already ends in `/`, so a leading `/` on the
+  image path produces a double slash.
+#}
+{% block extrahead %}
+  {{ super() }}
+  {% set social_image = (page.meta.image if page and page.meta and page.meta.image else "img/cover.png") %}
+  {% set social_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else config.site_name)) %}
+  {% set social_description = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+  {% set image_url = config.site_url ~ social_image %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ social_title }}">
+  <meta property="og:description" content="{{ social_description }}">
+  <meta property="og:image" content="{{ image_url }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ social_title }}">
+  <meta name="twitter:description" content="{{ social_description }}">
+  <meta name="twitter:image" content="{{ image_url }}">
+{% endblock %}

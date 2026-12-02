@@ -12,10 +12,13 @@ Project-level instructions for Claude Code. These override global defaults.
 
 ## Publish Command
 
-When the user says "publish", run these three steps in order:
+When the user says "publish", run these two steps in order:
 1. `git commit` any uncommitted changes
 2. `git push`
-3. `mkdocs gh-deploy --force`
+
+Pushing to `main` triggers the `.github/workflows/docs.yml` GitHub Actions
+workflow, which builds with Zensical and deploys to GitHub Pages. Do not run
+`mkdocs gh-deploy` — this repo no longer deploys from a `gh-pages` branch.
 
 ## Navigation Rule
 
